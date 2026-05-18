@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  playwright-mcp:
+    image: mcr.microsoft.com/playwright/mcp:latest
+    container_name: playwright-mcp-server
+    command: [ "--port", "8931", "--host", "0.0.0.0" ]
+    ports:
+      - "8931:8931"
+    environment:
+      - PLAYWRIGHT_MCP_HEADLESS=true
+      - PLAYWRIGHT_MCP_BROWSER=chromium
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    volumes:
+      - playwright-data:/data
+      - playwright-cache:/root/.cache/ms-playwright
+
+volumes:
+  playwright-data:
+  playwright-cache:
